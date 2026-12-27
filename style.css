@@ -2391,6 +2391,7 @@ html[data-appearance="light"] .segmented .seg-btn.active * {
 .result-panel.is-modal-open > :not(.result-modal-close):not(.result-inner) {
   opacity: 0.25; /* only if a stray decorative layer is covering content */
 }
+
 /* === MHS Mobile Theme-Toggle & Overflow Fix === */
 html,
 body,
@@ -2408,30 +2409,46 @@ fieldset.group,
   min-width: 0;
 }
 
+.flag-menu {
+  max-width: calc(100vw - 32px);
+}
+
+#theme-btn,
 #theme-btn.mhs-fab-theme,
 .theme-toggle,
 [data-theme-toggle],
 .floating-theme {
   position: fixed !important;
-  right: max(12px, env(safe-area-inset-right, 0px)) !important;
-  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  right: max(18px, env(safe-area-inset-right, 0px)) !important;
+  inset-inline-end: max(18px, env(safe-area-inset-right, 0px)) !important;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
   left: auto !important;
+  inset-inline-start: auto !important;
+  top: auto !important;
+  transform: none !important;
+  margin: 0 !important;
   display: inline-flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
+  flex: 0 0 auto !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 8px !important;
-  width: auto !important;
+  width: fit-content !important;
   min-width: max-content !important;
-  max-width: calc(100vw - 24px) !important;
-  padding: 8px 14px !important;
+  max-width: calc(100vw - 32px) !important;
+  height: auto !important;
+  padding: 9px 14px !important;
   writing-mode: horizontal-tb !important;
   text-orientation: mixed !important;
   white-space: nowrap !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  overflow: visible !important;
   z-index: 4600 !important;
 }
 
+#theme-btn *,
 #theme-btn.mhs-fab-theme *,
 .theme-toggle *,
 [data-theme-toggle] *,
@@ -2441,10 +2458,8 @@ fieldset.group,
   overflow-wrap: normal !important;
   word-break: normal !important;
   flex-shrink: 0 !important;
-}
-
-.flag-menu {
-  max-width: calc(100vw - 32px);
+  width: auto !important;
+  max-width: none !important;
 }
 
 @media (max-width: 768px) {
@@ -2478,16 +2493,4 @@ fieldset.group,
     height: 42px !important;
     padding: 0 !important;
   }
-}
-
-#theme-btn,
-#theme-btn.mhs-fab-theme,
-.theme-toggle,
-[data-theme-toggle],
-.floating-theme {
-  right: max(18px, env(safe-area-inset-right, 0px)) !important;
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
-  padding: 9px 14px !important;
-  margin-right: 2px !important;
-  overflow: visible !important;
 }
