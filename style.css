@@ -2391,3 +2391,91 @@ html[data-appearance="light"] .segmented .seg-btn.active * {
 .result-panel.is-modal-open > :not(.result-modal-close):not(.result-inner) {
   opacity: 0.25; /* only if a stray decorative layer is covering content */
 }
+/* === MHS Mobile Theme-Toggle & Overflow Fix === */
+html,
+body,
+.layout,
+.form-panel,
+.result-panel,
+.header-inner,
+.site-footer,
+fieldset.group,
+.field,
+.flag-select,
+.flag-dropdown {
+  max-width: 100%;
+  overflow-x: clip;
+  min-width: 0;
+}
+
+#theme-btn.mhs-fab-theme,
+.theme-toggle,
+[data-theme-toggle],
+.floating-theme {
+  position: fixed !important;
+  right: max(12px, env(safe-area-inset-right, 0px)) !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  left: auto !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: auto !important;
+  min-width: max-content !important;
+  max-width: calc(100vw - 24px) !important;
+  padding: 8px 14px !important;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  white-space: nowrap !important;
+  z-index: 4600 !important;
+}
+
+#theme-btn.mhs-fab-theme *,
+.theme-toggle *,
+[data-theme-toggle] *,
+.floating-theme * {
+  writing-mode: horizontal-tb !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  flex-shrink: 0 !important;
+}
+
+.flag-menu {
+  max-width: calc(100vw - 32px);
+}
+
+@media (max-width: 768px) {
+  .mode-bar,
+  .presets-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .segmented {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .result-panel.is-modal-open,
+  .step-dialog {
+    width: 100%;
+    max-height: calc(100dvh - 20px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 360px) {
+  #theme-btn.mhs-fab-theme span:not(.mi) {
+    display: none !important;
+  }
+
+  #theme-btn.mhs-fab-theme {
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+  }
+}
