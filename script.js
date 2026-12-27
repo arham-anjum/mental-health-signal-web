@@ -459,7 +459,7 @@ function setResultDangerState(level = "none", message = "") {
   refreshDialTheme();
 }
 
-let predictionMode = "formula"; 
+let predictionMode = "formula";
 let isSubmitting = false;
 let isDetectingGeo = false;
 let lastPayload = null;
@@ -668,6 +668,58 @@ function applyGlowIntensity(value) {
   refreshDialTheme();
 }
 
+function syncThemeFabViewportClamp() {
+  const btn = document.getElementById("theme-btn");
+  if (!btn) return;
+  btn.style.removeProperty("left");
+  btn.style.removeProperty("top");
+  btn.style.removeProperty("margin");
+  btn.style.removeProperty("width");
+}
+
+function formatThemeBtnIconOnly(btn) {
+  if (!btn) return;
+  btn.setAttribute("aria-label", "Open theme studio");
+  btn.setAttribute("title", "Theme studio");
+  btn.innerHTML = `<span class="mi" aria-hidden="true">palette</span>`;
+}
+
+function mountThemeButtonLeftOfSlider() {
+  const btn = document.getElementById("theme-btn");
+  if (!btn) return;
+
+  formatThemeBtnIconOnly(btn);
+  btn.hidden = false;
+  btn.style.display = "inline-flex";
+
+  const slider =
+    document.querySelector("form .range-sync, fieldset .range-sync, .form-panel input[type='range']") ||
+    document.querySelector(".range-sync, input[type='range']");
+
+  if (!slider || !slider.parentElement) {
+    const fallbackHost = document.querySelector(".mode-bar") || document.body;
+    btn.classList.remove("mhs-fab-theme");
+    btn.classList.add("mhs-theme-fallback");
+    if (btn.parentElement !== fallbackHost) fallbackHost.appendChild(btn);
+    return;
+  }
+
+  btn.classList.remove("mhs-theme-fallback");
+  const parent = slider.parentElement;
+  let row = parent.closest(".mhs-theme-slider-row");
+  if (!row) {
+    row = document.createElement("div");
+    row.className = "mhs-theme-slider-row";
+    parent.insertBefore(row, slider);
+    row.appendChild(slider);
+  }
+
+  if (btn.parentElement !== row || row.firstElementChild !== btn) {
+    row.prepend(btn);
+  }
+  btn.classList.add("mhs-fab-theme");
+}
+
 function setThemeDrawerOpen(open, restoreFocus = false) {
   const btn = document.getElementById("theme-btn");
   const pop = document.getElementById("theme-popover");
@@ -697,36 +749,6 @@ function initFloatingThemeDrawer() {
     style.id = "mhs-floating-theme-styles";
     style.textContent = `
       :root { --fx-glow-intensity: 1; }
-
-      #theme-btn.mhs-fab-theme {
-        position: fixed;
-        right: max(20px, env(safe-area-inset-right, 0px));
-        bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-        z-index: 2147482990;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 15px;
-        border-radius: 999px;
-        border: 1px solid color-mix(in srgb, var(--cyan, #00DDF5) 55%, var(--pine, #006F78));
-        background: linear-gradient(135deg, var(--pine-deep, #0B1D2B), var(--pine, #006F78));
-        color: var(--on-pine, #F4F8FC);
-        font-family: var(--font-mono, monospace);
-        font-size: 12px;
-        font-weight: 700;
-        white-space: nowrap;
-        cursor: pointer;
-        box-shadow:
-          0 12px 28px -8px rgba(0, 0, 0, 0.7),
-          0 0 calc(18px * var(--fx-glow-intensity, 1)) color-mix(in srgb, var(--cyan, #00DDF5) 45%, transparent);
-        transition: transform 160ms ease, box-shadow 180ms ease;
-      }
-      #theme-btn.mhs-fab-theme:hover {
-        transform: translateY(-2px);
-        box-shadow:
-          0 16px 34px -8px rgba(0, 0, 0, 0.75),
-          0 0 calc(26px * var(--fx-glow-intensity, 1)) color-mix(in srgb, var(--cyan, #00DDF5) 65%, transparent);
-      }
 
       #theme-popover.mhs-theme-drawer {
         position: fixed;
@@ -805,11 +827,11 @@ function initFloatingThemeDrawer() {
     document.head.appendChild(style);
   }
 
-  if (btn.parentElement !== document.body) document.body.appendChild(btn);
   if (pop.parentElement !== document.body) document.body.appendChild(pop);
 
-  btn.classList.add("mhs-fab-theme");
+  mountThemeButtonLeftOfSlider();
   pop.classList.add("mhs-theme-drawer");
+  syncThemeFabViewportClamp();
   setThemeDrawerOpen(!pop.hidden, false);
 
   if (!pop.querySelector(".mhs-drawer-head")) {
@@ -864,8 +886,15 @@ function initFloatingThemeDrawer() {
       if (e.key === "Escape" && currentPop && !currentPop.hidden) {
         e.preventDefault();
         setThemeDrawerOpen(false, true);
+      } else if (e.altKey && e.key.toLowerCase() === "t" && currentPop) {
+        e.preventDefault();
+        setThemeDrawerOpen(currentPop.hidden, false);
       }
     });
+    window.addEventListener("resize", () => {
+      mountThemeButtonLeftOfSlider();
+      syncThemeFabViewportClamp();
+    }, { passive: true });
   }
 }
 
@@ -934,6 +963,7 @@ function initThemeControls() {
       applyCustomTheme(THEME_PRESETS.arham);
       applyAppearance("system");
       applyGlowIntensity(1);
+      mountThemeButtonLeftOfSlider();
     });
   }
 
@@ -2280,6 +2310,7 @@ function initDialSparkles() {
     if (!anyOverlayOpen()) {
       document.body.style.overflow = "";
     }
+    mountThemeButtonLeftOfSlider();
     launchBtn.focus({ preventScroll: true });
   }
 
@@ -2573,6 +2604,7 @@ function initDialSparkles() {
 
 ensureMedicalDisclaimers();
 initThemeControls();
+mountThemeButtonLeftOfSlider();
 initDialSparkles();
 drawTicks();
 hydrateFromQueryParams();
@@ -2858,14 +2890,21 @@ function mhsResolveEffectiveBg(el) {
   return acc;
 }
 
-function mhsPickAccessibleInk(bgRgb) {
+function mhsPickAccessibleInk(bgRgb, minRatio = 4.5) {
   const darkInk = { r: 5, g: 11, b: 18, a: 1 };
   const lightInk = { r: 244, g: 248, b: 252, a: 1 };
   const cDark = mhsContrast(darkInk, bgRgb);
   const cLight = mhsContrast(lightInk, bgRgb);
-  if (cDark >= 4.5 && cDark >= cLight) return "#050B12";
-  if (cLight >= 4.5) return "#F4F8FC";
+  if (cDark >= minRatio && cDark >= cLight) return "#050B12";
+  if (cLight >= minRatio) return "#F4F8FC";
   return cDark >= cLight ? "#050B12" : "#F4F8FC";
+}
+
+function mhsIsLargeText(el, cs) {
+  if (el.matches(".title, .score-number, .title-mi")) return true;
+  const px = parseFloat(cs.fontSize) || 16;
+  const weight = parseInt(cs.fontWeight, 10) || 400;
+  return px >= 24 || (px >= 18.66 && weight >= 700);
 }
 
 const MHS_TEXT_TARGETS = [
@@ -2905,16 +2944,53 @@ function mhsAuditAndFixTextContrast() {
   try {
     mhsClearProtectedOverrides();
 
-    const nodes = document.querySelectorAll(MHS_TEXT_TARGETS);
-    nodes.forEach((el) => {
-      if (!(el instanceof HTMLElement)) return;
-      if (el.closest("[hidden]")) return;
+    const nodes = Array.from(document.querySelectorAll(MHS_TEXT_TARGETS));
+    const reads = [];
 
-      // Never auto-recolor buttons, links acting as buttons, or protected surfaces
+    for (const el of nodes) {
+      if (!(el instanceof HTMLElement)) continue;
+      if (el.closest("[hidden]")) continue;
+
       if (
         mhsIsProtectedSurface(el) ||
         el.closest("button, [role='button'], .submit-btn, #theme-btn")
       ) {
+        reads.push({ el, action: "clear" });
+        continue;
+      }
+
+      const cs = getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity) === 0) continue;
+
+      const bgImage = cs.backgroundImage;
+      const bg = mhsResolveEffectiveBg(el);
+      if (bgImage && bgImage !== "none" && cs.backgroundColor === "rgba(0, 0, 0, 0)") continue;
+
+      const minRatio = mhsIsLargeText(el, cs) ? 3.0 : 4.5;
+      const currentInk = el.dataset.mhsAutoInk;
+
+      if (currentInk) {
+        const fg = mhsParseColorToRgb(cs.color);
+        if (fg && mhsContrast(fg, bg) >= minRatio) {
+          reads.push({ el, action: "keep", ink: currentInk });
+        } else {
+          const bestInk = mhsPickAccessibleInk(bg, minRatio);
+          reads.push({ el, action: "set", ink: bestInk });
+        }
+        continue;
+      }
+
+      const fg = mhsParseColorToRgb(cs.color);
+      if (!fg) continue;
+      if (mhsContrast(fg, bg) < minRatio) {
+        const bestInk = mhsPickAccessibleInk(bg, minRatio);
+        reads.push({ el, action: "set", ink: bestInk });
+      }
+    }
+
+    for (const item of reads) {
+      const { el, action, ink } = item;
+      if (action === "clear") {
         el.style.removeProperty("color");
         delete el.dataset.mhsAutoInk;
         el.querySelectorAll("[data-mhs-auto-ink]").forEach((child) => {
@@ -2923,40 +2999,11 @@ function mhsAuditAndFixTextContrast() {
             delete child.dataset.mhsAutoInk;
           }
         });
-        return;
+      } else if (action === "set" && ink) {
+        el.style.setProperty("color", ink, "important");
+        el.dataset.mhsAutoInk = ink;
       }
-
-      const cs = getComputedStyle(el);
-      if (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity) === 0) return;
-
-      // Skip elements with non-solid gradient backgrounds (computed backgroundColor is transparent)
-      const bgImage = cs.backgroundImage;
-      const bg = mhsResolveEffectiveBg(el);
-      if (bgImage && bgImage !== "none" && cs.backgroundColor === "rgba(0, 0, 0, 0)") return;
-
-      const currentInk = el.dataset.mhsAutoInk;
-
-      if (currentInk) {
-        el.style.removeProperty("color");
-        const nativeFg = mhsParseColorToRgb(getComputedStyle(el).color);
-        if (nativeFg && mhsContrast(nativeFg, bg) >= 4.2) {
-          delete el.dataset.mhsAutoInk;
-          return;
-        }
-        const bestInk = mhsPickAccessibleInk(bg);
-        el.style.setProperty("color", bestInk, "important");
-        el.dataset.mhsAutoInk = bestInk;
-        return;
-      }
-
-      const fg = mhsParseColorToRgb(cs.color);
-      if (!fg) return;
-      if (mhsContrast(fg, bg) < 3.4) {
-        const bestInk = mhsPickAccessibleInk(bg);
-        el.style.setProperty("color", bestInk, "important");
-        el.dataset.mhsAutoInk = bestInk;
-      }
-    });
+    }
   } finally {
     if (mhsGuardObserver && document.body) {
       mhsGuardObserver.observe(document.documentElement, {
@@ -2993,7 +3040,7 @@ function initUniversalColorGuard() {
   });
   mhsAuditAndFixTextContrast();
   window.addEventListener("resize", mhsScheduleContrastGuard, { passive: true });
-  setTimeout(mhsAuditAndFixTextContrast, 400); 
+  setTimeout(mhsAuditAndFixTextContrast, 400);
   window.dispatchEvent(new Event("resize"));
 }
 
@@ -3176,6 +3223,7 @@ if (document.readyState === "loading") {
     if (typoReset) typoReset.click();
 
     syncResetUiState();
+    mountThemeButtonLeftOfSlider();
     showResetToast("All theme, layout, touch & sound settings reset.");
   }
 
@@ -3202,12 +3250,13 @@ if (document.readyState === "loading") {
     mountMasterResetButton();
   }
 })();
+
 /* Confetti Cannon Guard */
 (() => {
   const STORE_KEY = "mhs_confetti_guard_v1";
-  const COOLDOWN_MS = 2000;      // 2s instead of 15s
-  const MAX_PER_SESSION = 30;    // relaxed session cap
-  const MAX_PER_DAY = 100;       // relaxed daily cap
+  const COOLDOWN_MS = 2000;
+  const MAX_PER_SESSION = 30;
+  const MAX_PER_DAY = 100;
   let sessionBursts = 0;
   let lastUsedPresetAt = 0;
 
