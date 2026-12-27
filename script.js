@@ -2992,7 +2992,8 @@ function initUniversalColorGuard() {
   });
   mhsAuditAndFixTextContrast();
   window.addEventListener("resize", mhsScheduleContrastGuard, { passive: true });
-  setTimeout(mhsAuditAndFixTextContrast, 400);
+  setTimeout(mhsAuditAndFixTextContrast, 400); 
+  window.dispatchEvent(new Event("resize"));
 }
 
 if (document.readyState === "loading") {
