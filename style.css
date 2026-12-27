@@ -2419,14 +2419,17 @@ fieldset.group,
 [data-theme-toggle],
 .floating-theme {
   position: fixed !important;
-  right: max(18px, env(safe-area-inset-right, 0px)) !important;
-  inset-inline-end: max(18px, env(safe-area-inset-right, 0px)) !important;
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+  inset: auto max(20px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) auto !important;
+  inset-inline: auto max(20px, env(safe-area-inset-right, 0px)) !important;
+  right: max(20px, env(safe-area-inset-right, 0px)) !important;
+  inset-inline-end: max(20px, env(safe-area-inset-right, 0px)) !important;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
   left: auto !important;
   inset-inline-start: auto !important;
   top: auto !important;
-  transform: none !important;
+  transform: translate3d(0, 0, 0) !important;
   margin: 0 !important;
+  box-sizing: border-box !important;
   display: inline-flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
@@ -2436,7 +2439,7 @@ fieldset.group,
   gap: 8px !important;
   width: fit-content !important;
   min-width: max-content !important;
-  max-width: calc(100vw - 32px) !important;
+  max-width: calc(100dvw - 40px) !important;
   height: auto !important;
   padding: 9px 14px !important;
   writing-mode: horizontal-tb !important;
