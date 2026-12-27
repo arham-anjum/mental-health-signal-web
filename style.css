@@ -426,7 +426,7 @@ body {
   z-index: 1;
   min-height: 540px;
   background:
-    radial-gradient(360px 220px at 50% 10%, rgba(0, 221, 245, 0.16), transparent 70%),
+    radial-gradient(360px 220px at 50% 10%, rgba(0, 221, 245, 0.06), transparent 70%),
     linear-gradient(165deg, #0B1D2B 0%, #050B12 145%);
   border: 1px solid color-mix(in srgb, var(--gauge-accent) 34%, transparent);
   box-shadow: var(--shadow-lift);
@@ -1203,7 +1203,7 @@ select:focus,
   font-weight: 700;
   font-size: 13.5px;
   color: var(--dial-surface);
-  background: var(--gauge-accent);
+  background: var(--pine);
   border: none;
   border-radius: var(--radius-sm);
   padding: 11px 22px;
@@ -1272,7 +1272,7 @@ select:focus,
 
 .result-panel.is-caution {
   background:
-    radial-gradient(360px 220px at 50% 10%, rgba(0, 221, 245, 0.16), transparent 70%),
+    radial-gradient(360px 220px at 50% 10%, rgba(0, 221, 245, 0.06), transparent 70%),
     linear-gradient(165deg, #0B1D2B 0%, #050B12 145%);
   border-color: rgba(0, 221, 245, 0.48);
   box-shadow: var(--shadow-lift);
@@ -1631,14 +1631,14 @@ select:focus,
   top: 24px;
   min-height: 540px;
   background:
-    radial-gradient(360px 220px at 50% 10%, rgba(0, 221, 245, 0.16), transparent 70%),
+    radial-gradient(360px 220px at 50% 10%, rgba(0, 221, 245, 0.06), transparent 70%),
     linear-gradient(165deg, #0B1D2B 0%, #050B12 145%);
   color: #F4F8FC;
 }
 
 .layout.has-score .result-panel.is-caution:not(.is-modal-open) {
   background:
-    radial-gradient(360px 220px at 50% 10%, rgba(0, 221, 245, 0.16), transparent 70%),
+    radial-gradient(360px 220px at 50% 10%, rgba(0, 221, 245, 0.06), transparent 70%),
     linear-gradient(165deg, #0B1D2B 0%, #050B12 145%);
 }
 
@@ -2055,7 +2055,7 @@ select:disabled {
 .result-panel.is-modal-open,
 .layout.has-score .result-panel:not(.is-modal-open) {
   background:
-    radial-gradient(360px 220px at 50% 10%, color-mix(in srgb, var(--gauge-accent, #00DDF5) 16%, transparent), transparent 70%),
+    radial-gradient(360px 220px at 50% 10%, color-mix(in srgb, var(--gauge-accent, #00DDF5) 6%, transparent), transparent 70%),
     linear-gradient(165deg, #0B1D2B 0%, #050B12 145%) !important;
   color: #F4F8FC !important;
 }
@@ -2064,7 +2064,7 @@ select:disabled {
 .result-panel.is-caution.is-modal-open,
 .layout.has-score .result-panel.is-caution:not(.is-modal-open) {
   background:
-    radial-gradient(360px 220px at 50% 10%, rgba(0, 221, 245, 0.16), transparent 70%),
+    radial-gradient(360px 220px at 50% 10%, rgba(0, 221, 245, 0.06), transparent 70%),
     linear-gradient(165deg, #0B1D2B 0%, #050B12 145%) !important;
   border-color: rgba(0, 221, 245, 0.48) !important;
   color: #F4F8FC !important;
@@ -2381,4 +2381,13 @@ html[data-appearance="light"] .segmented .seg-btn.active * {
   background: #006F78 !important;
   border-color: #006F78 !important;
   color: #F4F8FC !important;
+}
+
+.result-modal-backdrop {
+  background: rgba(5, 11, 18, 0.78) !important;
+  mix-blend-mode: normal !important;
+}
+
+.result-panel.is-modal-open > :not(.result-modal-close):not(.result-inner) {
+  opacity: 0.25; /* only if a stray decorative layer is covering content */
 }
