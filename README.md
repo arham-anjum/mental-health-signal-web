@@ -1,3 +1,12 @@
+---
+title: Mental Health Signal Web
+emoji: 🧠
+colorFrom: blue
+colorTo: indigo
+sdk: static
+pinned: false
+---
+
 # Mental Health Signal (Web)
 
 Browser-based mental health & wellness reflection dashboard with local client-side scoring (`Ordinal_Pipeline` / browser engine) and optional local FastAPI/ML backend support.
