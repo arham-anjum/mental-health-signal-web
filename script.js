@@ -472,14 +472,14 @@ let scanCount = Number(localStorage.getItem("mhs_scan_count") || "0");
 let bestScore = Number(localStorage.getItem(BEST_SCORE_KEY) || "0");
 let scoreRafId = null;
 
-let sparklesEnabled = localStorage.getItem(SPARKLES_KEY) !== "false";
+let sparklesEnabled = localStorage.getItem(SPARKLES_KEY) === "true";
 
 function getGaugePalette(score) {
   if (score < DANGER_SCORE_THRESHOLD) {
     return { start: "#7F1D1D", mid: "#E11D48", end: "#FB7185", accent: "#FB7185", soft: "rgba(251, 113, 133, 0.55)" };
   }
   if (score >= 7.5) {
-    return { start: "#006F78", mid: "#00DDF5", end: "#F4F8FC", accent: "#00DDF5", soft: "rgba(0, 221, 245, 0.55)" };
+    return { start: "#006F78", mid: "#00DDF5", end: "#F4F8FC", accent: "#38BDF8", soft: "rgba(0, 221, 245, 0.55)" };
   }
   if (score >= DANGER_SCORE_THRESHOLD) {
     return { start: "#0B1D2B", mid: "#006F78", end: "#00DDF5", accent: "#00DDF5", soft: "rgba(0, 221, 245, 0.35)" };
