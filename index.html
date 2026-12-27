@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mental Health Signal — Partner Wellness Engine</title>
+<link rel="icon" type="image/svg+xml" href="https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/monitoring/default/24px.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-top">    
+      <div class="mode-bar" role="group" aria-label="Execution mode">
+        <span class="mode-btn active" id="mode-local-badge" aria-live="polite">
+          <span class="mi" aria-hidden="true">offline_bolt</span> Browser Engine
+        </span>
+        <button type="button" class="mode-btn" id="theme-btn" aria-expanded="false" aria-controls="theme-popover" title="Change appearance mode and brand colors">
+          <span class="mi" aria-hidden="true">palette</span> Theme
+        </button>
+      </div>
+    </div>
+
+    <div class="theme-popover" id="theme-popover" hidden>
+      <div class="theme-modes" role="group" aria-label="Appearance mode">
+        <button type="button" class="theme-mode-btn active" data-appearance="system" aria-pressed="true"><span class="mi" aria-hidden="true">brightness_auto</span> Auto</button>
+        <button type="button" class="theme-mode-btn" data-appearance="dark" aria-pressed="false"><span class="mi" aria-hidden="true">dark_mode</span> Dark</button>
+        <button type="button" class="theme-mode-btn" data-appearance="light" aria-pressed="false"><span class="mi" aria-hidden="true">light_mode</span> White</button>
+      </div>
+      <div class="theme-presets" role="group" aria-label="Color themes">
+        <button type="button" class="preset-btn theme-preset" data-theme="arham">Arham Cyan</button>
+        <button type="button" class="preset-btn theme-preset" data-theme="slate">Nord Slate</button>
+        <button type="button" class="preset-btn theme-preset" data-theme="emerald">Forest Mint</button>
+        <button type="button" class="preset-btn theme-preset" data-theme="amber">Warm Amber</button>
+        <button type="button" class="preset-btn theme-preset" data-theme="pink">Pink Blossom</button>
+        <button type="button" class="preset-btn theme-preset" data-theme="rose">Red Rose</button>
+      </div>
+      <div class="theme-pickers">
+        <label>Accent <input type="color" id="theme-accent" value="#00DDF5" /></label>
+        <label>Brand <input type="color" id="theme-pine" value="#006F78" /></label>
+        <label>Panel <input type="color" id="theme-deep" value="#0B1D2B" /></label>
+        <button type="button" class="ghost-form-btn" id="theme-reset">Reset</button>
+      </div>
+    </div>
+
+    <h1 class="title"><span class="mi title-mi" aria-hidden="true">monitoring</span> Mental Health <em>Signal</em></h1>
+    <p class="subtitle">A quick look at how your sleep, screen time, and stress are moving &mdash; not a medical diagnosis.</p>
+
+    <div class="presets-row" aria-label="Quick presets">
+      <span class="presets-label"><span class="mi" aria-hidden="true">tune</span> Presets:</span>
+      <button type="button" class="preset-btn" data-preset="balanced"><span class="mi" aria-hidden="true">spa</span> Steady Routine</button>
+      <button type="button" class="preset-btn" data-preset="exam"><span class="mi" aria-hidden="true">menu_book</span> Exam Week</button>
+      <button type="button" class="preset-btn" data-preset="burnout"><span class="mi" aria-hidden="true">phonelink_erase</span> Late Nights</button>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- FORM PANEL -->
+  <section class="panel form-panel" aria-label="Prediction input form">
+    <form id="predict-form" novalidate>
+
+      <fieldset class="group">
+        <legend><span class="legend-index">01</span> <span class="mi" aria-hidden="true">badge</span> Profile</legend>
+        <div class="grid grid-3">
+          <div class="field">
+            <label for="age"><span class="mi" aria-hidden="true">cake</span> Age</label>
+            <input type="number" id="age" name="age" min="10" max="100" step="1" required value="18" />
+            <span class="hint">10&ndash;100</span>
+            <span class="error-msg" data-for="age"></span>
+          </div>
+
+          <div class="field">
+            <label for="gender"><span class="mi" aria-hidden="true">wc</span> Gender</label>
+            <select id="gender" name="gender" required>
+              <option value="" disabled hidden>Select</option>
+              <option value="Male" selected>Male</option>
+              <option value="Female">Female</option>
+            </select>
+            <span class="error-msg" data-for="gender"></span>
+          </div>
+
+          <div class="field">
+            <label for="country"><span class="mi" aria-hidden="true">public</span> Country (Auto-Detected)</label>
+            <div class="input-action">
+              <div class="flag-select" id="country-dropdown">
+                <input type="hidden" id="country" name="country" value="Pakistan" />
+                <button type="button" class="flag-trigger" id="country-trigger" aria-haspopup="listbox" aria-expanded="false">
+                  <img src="https://flagcdn.com/pk.svg" alt="Pakistan" class="flag-svg" id="country-trigger-flag" />
+                  <span id="country-trigger-label">Pakistan</span>
+                  <span class="mi chevron" aria-hidden="true">expand_more</span>
+                </button>
+                <ul class="flag-menu" id="country-menu" role="listbox" hidden>
+                  <li role="option" data-value="Pakistan" data-code="pk" data-label="Pakistan" aria-selected="true"><img src="https://flagcdn.com/pk.svg" class="flag-svg" alt="PK" /> Pakistan</li>
+                  <li role="option" data-value="Australia" data-code="au" data-label="Australia"><img src="https://flagcdn.com/au.svg" class="flag-svg" alt="AU" /> Australia</li>
+                  <li role="option" data-value="Canada" data-code="ca" data-label="Canada"><img src="https://flagcdn.com/ca.svg" class="flag-svg" alt="CA" /> Canada</li>
+                  <li role="option" data-value="France" data-code="fr" data-label="France"><img src="https://flagcdn.com/fr.svg" class="flag-svg" alt="FR" /> France</li>
+                  <li role="option" data-value="Germany" data-code="de" data-label="Germany"><img src="https://flagcdn.com/de.svg" class="flag-svg" alt="DE" /> Germany</li>
+                  <li role="option" data-value="India" data-code="in" data-label="India"><img src="https://flagcdn.com/in.svg" class="flag-svg" alt="IN" /> India</li>
+                  <li role="option" data-value="Mexico" data-code="mx" data-label="Mexico"><img src="https://flagcdn.com/mx.svg" class="flag-svg" alt="MX" /> Mexico</li>
+                  <li role="option" data-value="Turkey" data-code="tr" data-label="Turkey"><img src="https://flagcdn.com/tr.svg" class="flag-svg" alt="TR" /> Turkey</li>
+                  <li role="option" data-value="UK" data-code="gb" data-label="UK"><img src="https://flagcdn.com/gb.svg" class="flag-svg" alt="GB" /> UK</li>
+                  <li role="option" data-value="USA" data-code="us" data-label="USA"><img src="https://flagcdn.com/us.svg" class="flag-svg" alt="US" /> USA</li>
+                  <li role="option" data-value="Other" data-code="un" data-label="Other"><img src="https://flagcdn.com/un.svg" class="flag-svg" alt="Other" /> Other</li>
+                </ul>
+              </div>
+              <button type="button" class="mini-btn" id="detect-loc-btn"><span class="mi" aria-hidden="true">my_location</span> Detect</button>
+            </div>
+            <span class="hint" id="country-map-hint">Used as Other in the model</span>
+            <span class="error-msg" data-for="country"></span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend><span class="legend-index">02</span> <span class="mi" aria-hidden="true">devices</span> Academic &amp; Digital Habits</legend>
+        <div class="grid grid-2">
+          <div class="field">
+            <label for="academic_level"><span class="mi" aria-hidden="true">school</span> Academic level</label>
+            <select id="academic_level" name="academic_level" required>
+              <option value="" disabled hidden>Select</option>
+              <option value="High School">High School</option>
+              <option value="Undergraduate" selected>Undergraduate</option>
+              <option value="Graduate">Graduate</option>
+            </select>
+            <span class="error-msg" data-for="academic_level"></span>
+          </div>
+
+          <div class="field">
+            <label for="most_used_platform"><span class="mi" aria-hidden="true">apps</span> Main platform</label>
+            <div class="flag-select" id="platform-dropdown">
+              <input type="hidden" id="most_used_platform" name="most_used_platform" value="WhatsApp" />
+              <button type="button" class="flag-trigger" id="platform-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <img src="https://cdn.simpleicons.org/whatsapp" alt="WhatsApp" class="platform-svg" id="platform-trigger-icon" />
+                <span id="platform-trigger-label">WhatsApp</span>
+                <span class="mi chevron" aria-hidden="true">expand_more</span>
+              </button>
+              <ul class="flag-menu" id="platform-menu" role="listbox" hidden>
+                <li role="option" data-value="Facebook" data-slug="facebook"><img src="https://cdn.simpleicons.org/facebook" class="platform-svg" alt="Facebook" /> Facebook</li>
+                <li role="option" data-value="Instagram" data-slug="instagram"><img src="https://cdn.simpleicons.org/instagram" class="platform-svg" alt="Instagram" /> Instagram</li>
+                <li role="option" data-value="Snapchat" data-slug="snapchat"><img src="https://cdn.simpleicons.org/snapchat" class="platform-svg" alt="Snapchat" /> Snapchat</li>
+                <li role="option" data-value="Twitter" data-slug="x"><img src="https://cdn.simpleicons.org/x" class="platform-svg" alt="Twitter" /> Twitter</li>
+                <li role="option" data-value="YouTube" data-slug="youtube"><img src="https://cdn.simpleicons.org/youtube" class="platform-svg" alt="YouTube" /> YouTube</li>
+                <li role="option" data-value="TikTok" data-slug="tiktok"><img src="https://cdn.simpleicons.org/tiktok" class="platform-svg" alt="TikTok" /> TikTok</li>
+                <li role="option" data-value="LinkedIn" data-slug="linkedin"><img src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" class="platform-svg" alt="LinkedIn" /> LinkedIn</li>
+                <li role="option" data-value="LINE" data-slug="line"><img src="https://cdn.simpleicons.org/line" class="platform-svg" alt="LINE" /> LINE</li>
+                <li role="option" data-value="KakaoTalk" data-slug="kakaotalk"><img src="https://cdn.simpleicons.org/kakaotalk" class="platform-svg" alt="KakaoTalk" /> KakaoTalk</li>
+                <li role="option" data-value="VKontakte" data-slug="vk"><img src="https://cdn.simpleicons.org/vk" class="platform-svg" alt="VKontakte" /> VKontakte</li>
+                <li role="option" data-value="WhatsApp" data-slug="whatsapp" aria-selected="true"><img src="https://cdn.simpleicons.org/whatsapp" class="platform-svg" alt="WhatsApp" /> WhatsApp</li>
+                <li role="option" data-value="WeChat" data-slug="wechat"><img src="https://cdn.simpleicons.org/wechat" class="platform-svg" alt="WeChat" /> WeChat</li>
+              </ul>
+            </div>
+            <span class="error-msg" data-for="most_used_platform"></span>
+          </div>
+
+          <div class="field">
+            <label for="purpose_of_use"><span class="mi" aria-hidden="true">flag</span> Primary purpose</label>
+            <select id="purpose_of_use" name="purpose_of_use" required>
+              <option value="" disabled hidden>Select</option>
+              <option value="Networking">Networking</option>
+              <option value="Education" selected>Education</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="News">News</option>
+            </select>
+            <span class="error-msg" data-for="purpose_of_use"></span>
+          </div>
+
+          <div class="field">
+            <label for="avg_daily_usage_hours"><span class="mi" aria-hidden="true">smartphone</span> Daily screen time</label>
+            <div class="unit-input">
+              <input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" min="0" max="24" step="0.1" required value="3.5" />
+              <span class="unit">hrs</span>
+            </div>
+            <input type="range" class="range-sync" data-sync="avg_daily_usage_hours" min="0" max="24" step="0.1" value="3.5" aria-label="Screen time slider" />
+            <span class="error-msg" data-for="avg_daily_usage_hours"></span>
+          </div>
+
+          <div class="field field-span">
+            <label for="daily_unlocks"><span class="mi" aria-hidden="true">lock_open</span> Phone unlocks / day</label>
+            <input type="number" id="daily_unlocks" name="daily_unlocks" min="0" step="1" required value="65" />
+            <input type="range" class="range-sync" data-sync="daily_unlocks" min="0" max="250" step="1" value="65" aria-label="Daily unlocks slider" />
+            <span class="error-msg" data-for="daily_unlocks"></span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend><span class="legend-index">03</span> <span class="mi" aria-hidden="true">self_improvement</span> Lifestyle &amp; Stress</legend>
+        <div class="grid grid-3">
+          <div class="field">
+            <label for="study_hours"><span class="mi" aria-hidden="true">auto_stories</span> Study / day</label>
+            <div class="unit-input">
+              <input type="number" id="study_hours" name="study_hours" min="0" max="24" step="0.1" required value="4.0" />
+              <span class="unit">hrs</span>
+            </div>
+            <input type="range" class="range-sync" data-sync="study_hours" min="0" max="24" step="0.1" value="4.0" aria-label="Study hours slider" />
+            <span class="error-msg" data-for="study_hours"></span>
+          </div>
+
+          <div class="field">
+            <label for="physical_activity_hours"><span class="mi" aria-hidden="true">directions_run</span> Movement / day</label>
+            <div class="unit-input">
+              <input type="number" id="physical_activity_hours" name="physical_activity_hours" min="0" max="24" step="0.1" required value="0.5" />
+              <span class="unit">hrs</span>
+            </div>
+            <input type="range" class="range-sync" data-sync="physical_activity_hours" min="0" max="24" step="0.1" value="0.5" aria-label="Movement slider" />
+            <span class="error-msg" data-for="physical_activity_hours"></span>
+          </div>
+
+          <div class="field">
+            <label for="sleep_hours_per_night"><span class="mi" aria-hidden="true">bedtime</span> Sleep / night</label>
+            <div class="unit-input">
+              <input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" min="0" max="24" step="0.1" required value="7.0" />
+              <span class="unit">hrs</span>
+            </div>
+            <input type="range" class="range-sync" data-sync="sleep_hours_per_night" min="0" max="24" step="0.1" value="7.0" aria-label="Sleep hours slider" />
+            <span class="error-msg" data-for="sleep_hours_per_night"></span>
+          </div>
+
+          <div class="field field-span">
+            <label for="stress_level"><span class="mi" aria-hidden="true">psychology</span> Stress today</label>
+            <div class="segmented" id="stress_level_group" data-name="stress_level">
+              <button type="button" class="seg-btn" data-value="Low"><span class="mi" aria-hidden="true">sentiment_satisfied</span> Low</button>
+              <button type="button" class="seg-btn active" data-value="Medium"><span class="mi" aria-hidden="true">sentiment_neutral</span> Medium</button>
+              <button type="button" class="seg-btn" data-value="High"><span class="mi" aria-hidden="true">sentiment_dissatisfied</span> High</button>
+              <button type="button" class="seg-btn" data-value="Very High"><span class="mi" aria-hidden="true">sentiment_very_dissatisfied</span> Very High</button>
+            </div>
+            <input type="hidden" id="stress_level" name="stress_level" value="Medium" required />
+            <span class="error-msg" data-for="stress_level"></span>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="form-footer">
+        <p class="api-note"><span class="mi" aria-hidden="true">hub</span> Schema: <code>Ordinal_Pipeline</code> &bull; 12 inputs</p>
+        <div class="form-actions">
+          <button type="button" class="ghost-form-btn" id="form-reset-btn">
+            <span class="mi" aria-hidden="true">restart_alt</span>
+            <span>Reset</span>
+          </button>
+          <button type="submit" class="submit-btn" id="submit-btn">
+            <span class="mi" aria-hidden="true">analytics</span>
+            <span class="btn-label">Check my signal</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <details class="payload-drawer">
+      <summary><span class="mi" aria-hidden="true">data_object</span> Integration Payload (12 inputs)</summary>
+      <pre id="payload-preview"></pre>
+    </details>
+  </section>
+
+  <!-- RESULT PANEL -->
+  <aside class="panel result-panel" aria-live="polite">
+    <canvas class="dial-sparkles" id="dial-sparkles" aria-hidden="true"></canvas>
+    <div class="result-inner" id="result-inner">
+
+      <div class="state state-idle" id="state-idle">
+        <svg class="gauge gauge-idle" viewBox="0 0 240 160" aria-hidden="true">
+          <path class="gauge-track" d="M 30 140 A 100 100 0 0 1 210 140" />
+          <g class="gauge-ticks"></g>
+        </svg>
+        <p class="idle-label"><span class="mi" aria-hidden="true">speed</span> Your reading will show up here</p>
+        <p class="idle-copy">Tweak the sliders or pick a preset, then hit Check my signal.</p>
+      </div>
+
+      <div class="state state-loading" id="state-loading" hidden>
+        <div class="pulse-ring"></div>
+        <p class="loading-label"><span class="mi" aria-hidden="true">sync</span> Checking the signal&hellip;</p>
+        <p class="loading-copy">Running your daily habits through the engine.</p>
+      </div>
+
+      <div class="state state-result" id="state-result" hidden>
+        <svg class="gauge gauge-result" viewBox="0 0 240 160" aria-hidden="true">
+          <defs>
+            <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#006F78"/>
+              <stop offset="55%" stop-color="#00DDF5"/>
+              <stop offset="100%" stop-color="#F4F8FC"/>
+            </linearGradient>
+          </defs>
+          <path class="gauge-track" d="M 30 140 A 100 100 0 0 1 210 140" />
+          <path class="gauge-fill" id="gauge-fill" d="M 30 140 A 100 100 0 0 1 210 140" />
+          <g class="gauge-ticks"></g>
+          <line class="gauge-needle" id="gauge-needle" x1="120" y1="140" x2="120" y2="52" />
+          <circle class="gauge-needle-hub" cx="120" cy="140" r="5" />
+        </svg>
+
+        <div class="score-readout">
+          <span class="score-number" id="score-number">0.0</span>
+          <span class="score-max">/10</span>
+        </div>
+        <p class="score-band" id="score-band">&mdash;</p>
+        <span class="source-pill" id="source-pill"><span class="mi" aria-hidden="true">verified</span> Online AI</span>
+        <p class="score-context" id="score-context"></p>
+        <p class="score-delta" id="score-delta" aria-live="polite"></p>
+
+        <div class="breakdown" id="breakdown-list"></div>
+
+        <button type="button" class="reset-btn" id="reset-btn"><span class="mi" aria-hidden="true">refresh</span> Start over</button>
+      </div>
+
+      <div class="state state-error" id="state-error" hidden>
+        <div class="error-icon" aria-hidden="true"><span class="mi" aria-hidden="true">priority_high</span></div>
+        <p class="error-label">Couldn&rsquo;t check the signal</p>
+        <p class="error-copy" id="error-copy"></p>
+        <div class="error-actions">
+          <button type="button" class="reset-btn" id="error-retry-btn"><span class="mi" aria-hidden="true">replay</span> Try again</button>
+          <button type="button" class="ghost-btn" id="error-idle-btn"><span class="mi" aria-hidden="true">arrow_back</span> Back to form</button>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+</main>
+
+<footer class="site-footer">
+  <p><span class="mi" aria-hidden="true">info</span> For reflection only &mdash; not medical advice. Systems by Arham</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
