@@ -2252,206 +2252,115 @@ body {
     justify-content: center;
   }
 }
-
 /* ==========================================================================
-   Theme Studio Drawer Contrast, Launcher Lock & Final Polish
+   Consolidated Responsive Layout, Safe Areas & Theme FAB
    ========================================================================== */
-
-/* Lock Guided Steps to the cyan/teal brand palette */
-#open-step-dialog-btn.step-dialog-launcher {
-  background: linear-gradient(135deg, #006F78 0%, #00DDF5 100%) !important;
-  color: #050B12 !important;
-  border-color: #00DDF5 !important;
+:root {
+  --mhs-safe-top: env(safe-area-inset-top, 0px);
+  --mhs-safe-right: env(safe-area-inset-right, 0px);
+  --mhs-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --mhs-safe-left: env(safe-area-inset-left, 0px);
+  --mhs-fab-clearance: 88px;
 }
 
-#open-step-dialog-btn.step-dialog-launcher .mi {
-  color: #050B12 !important;
-}
-
-/* Theme Studio drawer text & control contrast */
-#theme-popover.mhs-theme-drawer,
-#theme-popover.mhs-theme-drawer .mhs-drawer-head,
-#theme-popover.mhs-theme-drawer .mhs-drawer-close,
-#theme-popover.mhs-theme-drawer .mhs-glow-label,
-#theme-popover.mhs-theme-drawer .mhs-glow-label span,
-#theme-popover.mhs-theme-drawer .mhs-pro-row label,
-#theme-popover.mhs-theme-drawer .mhs-pro-row span,
-#theme-popover.mhs-theme-drawer label {
-  color: #F4F8FC !important;
-  opacity: 1 !important;
-}
-
-#theme-popover.mhs-theme-drawer .theme-preset {
-  background: #0B1D2B !important;
-  color: #F4F8FC !important;
-  border: 1px solid rgba(244, 248, 252, 0.24) !important;
-}
-
-#theme-popover.mhs-theme-drawer .theme-preset:hover,
-#theme-popover.mhs-theme-drawer .theme-preset.active {
-  border-color: #00DDF5 !important;
-  background: rgba(0, 221, 245, 0.16) !important;
-}
-
-#theme-popover.mhs-theme-drawer .mhs-pro-select,
-#theme-popover.mhs-theme-drawer select {
-  background: #050B12 !important;
-  color: #F4F8FC !important;
-  border: 1px solid rgba(244, 248, 252, 0.28) !important;
-}
-
-#theme-popover.mhs-theme-drawer .mhs-pro-row {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-#theme-popover.mhs-theme-drawer .mhs-pro-row label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 11.5px;
-}
-
-/* Prevent sticky close button overlap inside result modal */
-.result-panel.is-modal-open .result-modal-close {
-  margin: 12px 12px 6px 0;
-}
-
-/* Final light-mode Theme Studio drawer surface, shadow & text lock */
-:root[data-appearance="light"] #theme-popover.mhs-theme-drawer,
-html[data-appearance="light"] #theme-popover.mhs-theme-drawer {
-  background:
-    radial-gradient(360px 180px at 80% 0%, rgba(0, 111, 120, 0.12), transparent 72%),
-    linear-gradient(175deg, #FFFFFF 0%, #F4F8FC 100%) !important;
-  color: #0B1D2B !important;
-  border-left-color: rgba(11, 29, 43, 0.14) !important;
-  border-color: rgba(11, 29, 43, 0.2) !important;
-  box-shadow:
-    -14px 0 36px -12px rgba(11, 29, 43, 0.14),
-    -4px 0 12px -4px rgba(0, 111, 120, 0.08) !important;
-  color-scheme: light !important;
-}
-
-:root[data-appearance="light"] #theme-popover.mhs-theme-drawer *,
-html[data-appearance="light"] #theme-popover.mhs-theme-drawer * {
-  color: #0B1D2B !important;
-}
-
-:root[data-appearance="light"] #theme-popover.mhs-theme-drawer .theme-mode-btn.active,
-html[data-appearance="light"] #theme-popover.mhs-theme-drawer .theme-mode-btn.active * {
-  background: #006F78 !important;
-  color: #F4F8FC !important;
-  border-color: #006F78 !important;
-}
-
-:root[data-appearance="light"] #theme-popover.mhs-theme-drawer .theme-preset,
-:root[data-appearance="light"] #theme-popover.mhs-theme-drawer .mhs-pro-select,
-:root[data-appearance="light"] #theme-popover.mhs-theme-drawer .mhs-pro-reset,
-:root[data-appearance="light"] #theme-popover.mhs-theme-drawer select {
-  background: #FFFFFF !important;
-  color: #0B1D2B !important;
-  border-color: rgba(11, 29, 43, 0.22) !important;
-}
-
-.segmented .seg-btn.active,
-.segmented .seg-btn.active * {
-  background: var(--pine, #006F78) !important;
-  border-color: var(--cyan, #00DDF5) !important;
-  color: #F4F8FC !important;
-}
-
-#submit-btn,
-#submit-btn * {
-  background: linear-gradient(135deg, #006F78 0%, #00DDF5 100%) !important;
-  border-color: #00DDF5 !important;
-  color: #050B12 !important;
-}
-
-#submit-btn .btn-spinner {
-  background: transparent !important;
-  border-color: rgba(5, 11, 18, 0.25) !important;
-  border-top-color: #050B12 !important;
-}
-
-:root[data-appearance="light"] .segmented .seg-btn.active,
-:root[data-appearance="light"] .segmented .seg-btn.active *,
-html[data-appearance="light"] .segmented .seg-btn.active,
-html[data-appearance="light"] .segmented .seg-btn.active * {
-  background: #006F78 !important;
-  border-color: #006F78 !important;
-  color: #F4F8FC !important;
-}
-
-.result-modal-backdrop {
-  background: rgba(5, 11, 18, 0.78) !important;
-  mix-blend-mode: normal !important;
-}
-
-.result-panel.is-modal-open > :not(.result-modal-close):not(.result-inner) {
-  opacity: 0.25; /* only if a stray decorative layer is covering content */
-}
-
-/* === MHS Mobile Theme-Toggle & Overflow Fix === */
 html,
-body,
-.layout,
-.form-panel,
-.result-panel,
-.header-inner,
-.site-footer,
-fieldset.group,
-.field,
-.flag-select,
-.flag-dropdown {
+body {
   max-width: 100%;
   overflow-x: clip;
+  font-size: clamp(14px, 0.35vw + 13px, 16px);
+}
+
+.app-shell,
+.layout,
+.main-grid,
+.header-inner,
+.site-footer,
+.form-panel,
+.result-panel,
+fieldset.group,
+.field {
   min-width: 0;
+  max-width: 100%;
+}
+
+/* Keep dropdown popovers unclipped */
+.flag-select,
+.flag-dropdown {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .flag-menu {
   max-width: calc(100vw - 32px);
 }
 
-#theme-btn,
+button,
+input,
+select,
+textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Presets: scrollable strip on phones, wrapping row on larger screens */
+.presets-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .mode-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .presets-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 4px;
+  }
+
+  .presets-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .preset-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+/* Floating Theme FAB: single source of truth */
 #theme-btn.mhs-fab-theme,
 .theme-toggle,
 [data-theme-toggle],
 .floating-theme {
   position: fixed !important;
-  inset: auto max(20px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) auto !important;
-  inset-inline: auto max(20px, env(safe-area-inset-right, 0px)) !important;
-  right: max(20px, env(safe-area-inset-right, 0px)) !important;
-  inset-inline-end: max(20px, env(safe-area-inset-right, 0px)) !important;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
   left: auto !important;
-  inset-inline-start: auto !important;
-  top: auto !important;
-  transform: translate3d(0, 0, 0) !important;
-  margin: 0 !important;
-  box-sizing: border-box !important;
+  right: calc(var(--mhs-safe-right) + clamp(12px, 2vw, 24px)) !important;
+  bottom: calc(var(--mhs-safe-bottom) + clamp(12px, 2vw, 24px)) !important;
   display: inline-flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
-  flex: 0 0 auto !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 8px !important;
-  width: fit-content !important;
-  min-width: max-content !important;
-  max-width: calc(100dvw - 40px) !important;
-  height: auto !important;
-  padding: 9px 14px !important;
+  width: auto !important;
+  min-height: 42px !important;
+  max-width: calc(100vw - 24px - var(--mhs-safe-left) - var(--mhs-safe-right)) !important;
+  padding: 8px 14px !important;
+  border-radius: 999px !important;
   writing-mode: horizontal-tb !important;
   text-orientation: mixed !important;
   white-space: nowrap !important;
-  word-break: normal !important;
-  overflow-wrap: normal !important;
   overflow: visible !important;
   z-index: 4600 !important;
 }
 
-#theme-btn *,
 #theme-btn.mhs-fab-theme *,
 .theme-toggle *,
 [data-theme-toggle] *,
@@ -2461,30 +2370,36 @@ fieldset.group,
   overflow-wrap: normal !important;
   word-break: normal !important;
   flex-shrink: 0 !important;
-  width: auto !important;
-  max-width: none !important;
 }
 
-@media (max-width: 768px) {
-  .mode-bar,
-  .presets-row {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+.form-panel {
+  padding-bottom: calc(var(--mhs-fab-clearance) + var(--mhs-safe-bottom));
+}
 
+/* Phones & small foldables (<= 640px) */
+@media (max-width: 640px) {
   .segmented {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .hero-actions,
+  .actions-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
   .result-panel.is-modal-open,
   .step-dialog {
-    width: 100%;
-    max-height: calc(100dvh - 20px);
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 28px - var(--mhs-safe-top) - var(--mhs-safe-bottom));
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+    border-radius: 18px;
   }
 }
 
+/* Ultra-narrow screens (<= 360px): compact icon-only FAB */
 @media (max-width: 360px) {
   #theme-btn.mhs-fab-theme span:not(.mi) {
     display: none !important;
@@ -2495,5 +2410,44 @@ fieldset.group,
     min-width: 42px !important;
     height: 42px !important;
     padding: 0 !important;
+    gap: 0 !important;
+  }
+}
+
+/* Tablets & compact laptops (641px - 1080px) */
+@media (min-width: 641px) and (max-width: 1080px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* Desktop & large monitors (>= 1081px) */
+@media (min-width: 1081px) {
+  .main-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.9fr);
+    align-items: start;
+    gap: clamp(20px, 2.2vw, 36px);
+  }
+
+  .result-panel:not(.is-modal-open) {
+    position: sticky;
+    top: calc(var(--mhs-safe-top) + 20px);
+  }
+}
+
+/* Ultra-wide displays (>= 1600px) */
+@media (min-width: 1600px) {
+  .app-shell {
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+}
+
+/* Short / landscape embedded viewports */
+@media (max-height: 620px) and (orientation: landscape) {
+  #theme-btn.mhs-fab-theme {
+    min-height: 36px !important;
+    padding: 6px 12px !important;
   }
 }
