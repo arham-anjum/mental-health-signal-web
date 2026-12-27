@@ -2479,3 +2479,15 @@ fieldset.group,
     padding: 0 !important;
   }
 }
+
+#theme-btn,
+#theme-btn.mhs-fab-theme,
+.theme-toggle,
+[data-theme-toggle],
+.floating-theme {
+  right: max(18px, env(safe-area-inset-right, 0px)) !important;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 9px 14px !important;
+  margin-right: 2px !important;
+  overflow: visible !important;
+}
