@@ -700,13 +700,13 @@ function initFloatingThemeDrawer() {
 
       #theme-btn.mhs-fab-theme {
         position: fixed;
-        right: 20px;
-        bottom: 20px;
+        right: max(20px, env(safe-area-inset-right, 0px));
+        bottom: calc(20px + env(safe-area-inset-bottom, 0px));
         z-index: 2147482990;
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 11px 16px;
+        padding: 10px 15px;
         border-radius: 999px;
         border: 1px solid color-mix(in srgb, var(--cyan, #00DDF5) 55%, var(--pine, #006F78));
         background: linear-gradient(135deg, var(--pine-deep, #0B1D2B), var(--pine, #006F78));
@@ -714,6 +714,7 @@ function initFloatingThemeDrawer() {
         font-family: var(--font-mono, monospace);
         font-size: 12px;
         font-weight: 700;
+        white-space: nowrap;
         cursor: pointer;
         box-shadow:
           0 12px 28px -8px rgba(0, 0, 0, 0.7),
